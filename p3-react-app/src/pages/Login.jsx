@@ -12,6 +12,7 @@ import { Clapperboard, Lock, LogIn, Mail } from 'lucide-react';
 
     const handleSubmit = async (e) => {
       e.preventDefault();
+      setLoading(true);
       try {
         const data = await loginUser({ email, password });
         localStorage.setItem("token", data.success.token); // store JWT
